@@ -19,7 +19,7 @@ echo "Simulating deploy to measure gas..."
 gnokey maketx addpkg \
   -pkgpath "$PKG" \
   -pkgdir ./realm \
-  -gas-fee 1000000ugnot -gas-wanted 20000000 \
+  -gas-fee 1000000ugnot -gas-wanted 26000000 \
   -chainid "$CHAIN" -remote "$REMOTE" -simulate only \
   "$KEY"
 
@@ -27,7 +27,7 @@ echo "Deploying $PKG ..."
 gnokey maketx addpkg \
   -pkgpath "$PKG" \
   -pkgdir ./realm \
-  -gas-fee 1000000ugnot -gas-wanted 20000000 \
+  -gas-fee 1000000ugnot -gas-wanted 26000000 \
   -chainid "$CHAIN" -remote "$REMOTE" -broadcast \
   "$KEY"
 

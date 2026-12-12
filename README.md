@@ -77,12 +77,16 @@ Target: Gno.land testnet Onyx, chain `onyx-1`, RPC
 `https://rpc.onyx.testnets.gno.land:443`, faucet
 https://faucet.gno.land.
 
-Status: not deployed yet. The deploy key
-`g1djaqulu5dhwhwqkfn40dnjhsus6mqslw0sngzr` has no testnet balance;
-the faucet requires completing an hCaptcha in a browser, which is
-the remaining manual step. `deploy.sh` runs the full sequence once
-the key is funded: it simulates first to measure gas, deploys the
-realm, anchors the sample report, and reads `Verify` back.
+Status: deployed to Onyx on 12 Dec 2026. Deploy transaction
+`GSBzqZgDraeyjkTl5aZv86Ao1I2cdPjxMHgIl+rnln0=` at height 1806804
+(gas used 23,779,082). New packages on Onyx stay inert until the
+package approver enables them; at deploy time the approver reported
+a degraded, stale checker pass, so the realm page and calls may lag
+the deploy transaction. Once enabled, the sample report is anchored
+with the `Anchor` call in `deploy.sh` and `Verify` reads back true.
+`deploy.sh` runs the full sequence: it simulates first to measure
+gas, deploys the realm, anchors the sample report, and reads
+`Verify` back.
 
 ```sh
 # 1. Fund g1djaqulu5dhwhwqkfn40dnjhsus6mqslw0sngzr at https://faucet.gno.land
