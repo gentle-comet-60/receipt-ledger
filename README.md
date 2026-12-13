@@ -77,13 +77,14 @@ Target: Gno.land testnet Onyx, chain `onyx-1`, RPC
 `https://rpc.onyx.testnets.gno.land:443`, faucet
 https://faucet.gno.land.
 
-Status: deployed to Onyx on 12 Dec 2026. Deploy transaction
+Status: live on Onyx. Deployed 12 Dec 2026, deploy transaction
 `GSBzqZgDraeyjkTl5aZv86Ao1I2cdPjxMHgIl+rnln0=` at height 1806804
-(gas used 23,779,082). New packages on Onyx stay inert until the
-package approver enables them; at deploy time the approver reported
-a degraded, stale checker pass, so the realm page and calls may lag
-the deploy transaction. Once enabled, the sample report is anchored
-with the `Anchor` call in `deploy.sh` and `Verify` reads back true.
+(gas used 23,779,082). The package approver enabled the realm, and
+on 14 Dec 2026 the sample report (hash
+`f26ba69bfeb9423310e33070740a8a9e6acdf9849c8ec5f95e0929ef5ece672a`)
+was anchored with the `Anchor` call in `deploy.sh`: transaction
+`2O31/EZkBsEgMpi3uabyAFf+T8cO2pEWoLIhQIJabNY=` at height 1839596,
+and `Verify` for that hash reads back `true` with `Count()` = 1.
 `deploy.sh` runs the full sequence: it simulates first to measure
 gas, deploys the realm, anchors the sample report, and reads
 `Verify` back.
