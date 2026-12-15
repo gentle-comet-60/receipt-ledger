@@ -33,7 +33,9 @@ def report_hash(report: dict) -> str:
 def risk_score(report: dict) -> int:
     """Explainable risk flags, 0-100. Missing fields score nothing and
     are never estimated; they are listed so a reader can see the gaps."""
-    flags = report.get("risk_flags") or {}
+    flags = report.get("risk_flags") if isinstance(report, dict) else None
+    if not isinstance(flags, dict):
+        flags = {}
     weights = {
         "thin_liquidity": 30,
         "holder_concentration": 25,

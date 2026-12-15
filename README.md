@@ -48,7 +48,9 @@ Events `Anchored`, `Endorsed` and `Revoked` are emitted for indexers.
 
 ## Run the tests
 
-Requires the Gno toolchain v1.8.1 (`gno`, `gnokey`) and Python 3.10+.
+25 tests in total: 9 Gno realm tests and 16 Python tests for the
+hashing tool. Requires the Gno toolchain v1.8.1 (`gno`, `gnokey`)
+and Python 3.10+.
 The prebuilt `gno` binary needs the Gno source tree for its standard
 library; point `GNOROOT` at a checkout of `gnolang/gno` at `v1.8.1`.
 
@@ -59,7 +61,7 @@ gno lint ./...
 gno test -v .          # 9 tests
 
 cd ..
-python3 -m unittest discover -s tests -v   # 6 tests
+python3 -m unittest discover -s tests -v   # 16 tests
 python3 tools/report_hash.py fixtures/sample-report.json
 python3 tools/report_hash.py fixtures/sample-report.json \
   --check f26ba69bfeb9423310e33070740a8a9e6acdf9849c8ec5f95e0929ef5ece672a
@@ -69,7 +71,12 @@ The Gno tests cover anchoring and verification, uppercase-hash
 normalisation, duplicate-anchor rejection, input validation (hash
 shape, title/subject length, risk range, URI scheme), endorsement
 rules, revocation rules, risk bands, and `Render` output including
-markdown escaping of user text.
+markdown escaping of user text. The Python tests cover the canonical
+form (sorted compact JSON, nested key order, Unicode kept as UTF-8,
+null versus missing fields, boolean versus integer, list order),
+each risk-flag weight on its own, non-boolean and malformed flag
+values scoring zero, and the CLI `--check` match/mismatch exit codes,
+defaults, and rejection of a non-object report.
 
 ## Deploy to testnet
 
